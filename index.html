@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORLD OF ARACHNIDA | Biological Research Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --gold: #FFCC00;
+            --bg-overlay: rgba(3, 5, 3, 0.85); /* Dark tint for legibility */
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #F0F0F0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: url('https://i.pinimg.com/736x/f1/c6/8a/f1c68a8b419e33f41934fa94d8012aae.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text); 
+            font-family: 'Montserrat', sans-serif; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Full page dark wash to make content pop */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%);
+            z-index: -1;
+        }
+
+        header {
+            height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { 
+            font-family: 'Crimson Pro', serif; 
+            font-size: clamp(2.5rem, 8vw, 5rem); 
+            color: var(--gold); 
+            letter-spacing: 18px; 
+            text-transform: uppercase;
+            text-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px 80px; }
+
+        /* Feature Tabs */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            backdrop-filter: blur(12px); /* Glassmorphism */
+        }
+
+        .feature-card:hover { border-color: var(--gold); background: rgba(255, 204, 0, 0.1); }
+        .feature-card.active { background: var(--gold); color: #000; border-color: var(--gold); box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+
+        /* Detail Panel */
+        #detail-panel {
+            background: rgba(10, 15, 10, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 50px;
+            min-height: 550px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.6);
+        }
+
+        .detail-img {
+            flex: 1;
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 20px;
+        }
+
+        .detail-text { flex: 1; }
+        .detail-text h2 { font-family: 'Crimson Pro', serif; font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .detail-text p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; font-weight: 300; }
+
+        .google-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .google-btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(255, 204, 0, 0.4); }
+
+        /* Gallery */
+        .visual-evidence {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .evidence-box {
+            text-align: center;
+            background: rgba(10, 15, 10, 0.6);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(15px);
+        }
+
+        .evidence-box img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        .evidence-box span { font-size: 0.8rem; color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; }
+
+        /* Trivia Section */
+        .trivia-section {
+            margin-top: 100px;
+            padding: 80px 40px;
+            background: rgba(5, 8, 5, 0.8);
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+        }
+
+        .trivia-section h2 { text-align: center; color: var(--gold); margin-bottom: 60px; font-family: 'Crimson Pro'; font-size: 2.8rem; letter-spacing: 8px; }
+
+        .trivia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .trivia-item {
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+        }
+
+        .trivia-item strong { color: var(--gold); font-size: 0.95rem; display: block; margin-bottom: 10px; }
+
+        @media (max-width: 850px) {
+            #detail-panel { flex-direction: column; padding: 30px; }
+            .visual-evidence { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ARACHNIDA</h1>
+        <p style="letter-spacing: 10px; opacity: 0.9; font-weight: 300;">BIOLOGICAL STUDY HUB</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="feature-grid">
+            <div class="feature-card active" onclick="showDetail('anatomy')">Internal Anatomy</div>
+            <div class="feature-card" onclick="showDetail('silk')">The Silk Matrix</div>
+            <div class="feature-card" onclick="showDetail('breath')">Book Lungs</div>
+            <div class="feature-card" onclick="showDetail('lifestyle')">Trophic Behavior</div>
+        </div>
+
+        <div id="detail-panel">
+            <!-- Dynamic Content via JS -->
+        </div>
+
+        <div class="visual-evidence">
+            <div class="evidence-box">
+                <img src="https://cdn.sci.news/images/enlarge11/image_12947e-Douglassarachne-acanthopoda.jpg" alt="Arachnid Fossil">
+                <span>Figure A: 380m Year Fossil Record</span>
+            </div>
+            <div class="evidence-box">
+                <img src="https://cdn.britannica.com/12/54612-050-6F7F8352/organization-spider.jpg" alt="Internal Anatomy">
+                <span>Figure B: Internal Biological Systems</span>
+            </div>
+        </div>
+
+        <section class="trivia-section">
+            <h2>SCIENTIFIC TRIVIA</h2>
+            <div class="trivia-grid">
+                <div class="trivia-item">
+                    <strong>ANCIENT ORIGINS</strong>
+                    <p>Arachnids were among the first animals to survive on land, with fossils reaching back more than 380 million years.</p>
+                </div>
+                <div class="trivia-item">
+                    <strong>GLOBAL REACH</strong>
+                    <p>Over 50,000 spider species have been identified, along with thousands of mites, ticks, and scorpions.</p>
+                </div>
+                <div class="trivia-item">
+                    <strong>MATERIAL STRENGTH</strong>
+                    <p>Spider silk is one of the most durable natural materials, pound for pound stronger than steel.</p>
+                </div>
+                <div class="trivia-item">
+                    <strong>VENOM MISCONCEPTION</strong>
+                    <p>While the majority are venomous, less than 0.2% have venom powerful enough to injure people.</p>
+                </div>
+                <div class="trivia-item">
+                    <strong>DIVING BELL SPIDER</strong>
+                    <p>Some survive underwater by trapping air inside silk bubbles—acting as a natural scuba tank.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const studyData = {
+            anatomy: {
+                title: "Internal Anatomy",
+                img: "https://cdn.britannica.com/12/54612-050-6F7F8352/organization-spider.jpg",
+                desc: "Arachnids possess a distinct internal structure including a brain, heart, and a complex digestive system. Their segmentation into a prosoma and opisthosoma is a defining biological marker.",
+                link: "https://www.google.com/search?tbm=isch&q=Arachnid+internal+anatomy+diagram"
+            },
+            silk: {
+                title: "The Silk Matrix",
+                img: "https://matrixni.org/wp-content/uploads/2015/05/spider-386427_1280.jpg",
+                desc: "Spider silk is a protein fiber spun by spiders. It is used for webs, egg sacs, and even as a transport mechanism (ballooning). Its tensile strength is a marvel of biological engineering.",
+                link: "https://www.google.com/search?tbm=isch&q=Spider+silk+structure"
+            },
+            breath: {
+                title: "Book Lungs",
+                img: "https://cdn.britannica.com/14/55014-050-99FFE87D/section-book-lung.jpg",
+                desc: "Most arachnids use book lungs, which are stacked plates for gas exchange. This adaptation was crucial for their transition from water to land 380 million years ago.",
+                link: "https://www.google.com/search?tbm=isch&q=arachnid+book+lungs"
+            },
+            lifestyle: {
+                title: "Trophic Behavior",
+                img: "https://www.thoughtco.com/thmb/xkhAbiBB5-JGAxtgQiDK6PhfYis=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-1023421352-5c510f8f4cedfd0001ddb76c.jpg",
+                desc: "From the predatory behavior of scorpions to the parasitic nature of ticks, arachnids occupy diverse ecological niches as carnivores and scavengers.",
+                link: "https://www.google.com/search?tbm=isch&q=Arachnid+predatory+behavior"
+            }
+        };
+
+        function showDetail(key) {
+            const panel = document.getElementById('detail-panel');
+            const item = studyData[key];
+
+            document.querySelectorAll('.feature-card').forEach(c => c.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+
+            gsap.to(panel, { opacity: 0, scale: 0.98, duration: 0.3, onComplete: () => {
+                panel.innerHTML = `
+                    <img src="${item.img}" class="detail-img" alt="${item.title}">
+                    <div class="detail-text">
+                        <h2>${item.title}</h2>
+                        <p>${item.desc}</p>
+                        <a href="${item.link}" target="_blank" class="google-btn">Explore Full Research</a>
+                    </div>
+                `;
+                gsap.to(panel, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" });
+            }});
+        }
+
+        window.onload = () => showDetail('anatomy');
+    </script>
+</body>
+</html>
